@@ -1,0 +1,115 @@
+import Header from "@/components/header";
+import HeroSection from "@/components/hero-section";
+import TemplatesSection from "@/components/templates-section";
+import TestimonialsSection from "@/components/testimonials-section";
+import Footer from "@/components/footer";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        <HeroSection />
+        
+        <TemplatesSection />
+        
+        {/* Statistics Section */}
+        <section className="py-16 bg-primary text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              86% of users rate their LiveCareer experience positively*
+            </h2>
+            <p className="text-lg opacity-90">*Based on a survey of 20,000 users.</p>
+          </div>
+        </section>
+
+        {/* Featured Template Section */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white rounded-lg shadow-lg p-8 text-center">
+              <div className="mb-6">
+                <div className="w-32 h-40 gradient-blue border rounded-lg mx-auto relative">
+                  <div className="absolute inset-0 p-2 text-xs">
+                    <div className="bg-primary h-1 w-full mb-1 rounded"></div>
+                    <div className="bg-gray-300 h-0.5 w-3/4 mb-1 rounded"></div>
+                    <div className="bg-gray-300 h-0.5 w-1/2 mb-2 rounded"></div>
+                    <div className="bg-gray-200 h-0.5 w-full mb-0.5 rounded"></div>
+                    <div className="bg-gray-200 h-0.5 w-5/6 mb-0.5 rounded"></div>
+                    <div className="bg-gray-200 h-0.5 w-4/6 rounded"></div>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-2">
+                A jobseeker in your area has just selected this CV template
+              </h3>
+              <button 
+                className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+                data-testid="button-select-template"
+                onClick={() => window.location.href = '/cv-builder'}
+              >
+                Select your own
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Expert Review CTA */}
+        <section className="py-16 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+              Want expert opinion?
+            </h2>
+            <p className="text-xl text-muted-foreground mb-8">
+              Create a CV and get a comprehensive review with personalised suggestions.
+            </p>
+            <button 
+              className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-colors"
+              data-testid="button-get-started"
+              onClick={() => window.location.href = '/cv-builder'}
+            >
+              Let's get started
+            </button>
+          </div>
+        </section>
+
+        {/* Trust Section */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-3xl font-bold text-foreground mb-4">
+              Trusted by recruiters and job-seekers around the world.
+            </h2>
+            <p className="text-lg text-muted-foreground mb-12">
+              LiveCareer customers got the job on average 48 days faster.*
+            </p>
+            <p className="text-sm text-muted-foreground">*based on a survey of 258 LiveCareer users</p>
+          </div>
+        </section>
+
+        <TestimonialsSection />
+
+        {/* Company Logos Section */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 className="text-center text-lg font-semibold text-foreground mb-8">Our customers were hired by*:</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-items-center opacity-60">
+              {[
+                "Microsoft", "Google", "Amazon", "Apple", "Meta", "Netflix",
+                "Tesla", "IBM", "Intel", "Adobe", "Uber", "Spotify"
+              ].map((company) => (
+                <div 
+                  key={company}
+                  className="bg-gray-200 rounded px-4 py-2 text-sm font-medium text-gray-600"
+                  data-testid={`company-logo-${company.toLowerCase()}`}
+                >
+                  {company}
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-sm text-muted-foreground mt-8">*LiveCareer is not affiliated to these companies</p>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
