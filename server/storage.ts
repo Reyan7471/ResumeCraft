@@ -46,7 +46,7 @@ export class MemStorage implements IStorage {
 
     templateData.forEach(template => {
       const id = randomUUID();
-      this.templates.set(id, { ...template, id });
+      this.templates.set(id, { ...template, id, isPopular: 0 });
     });
 
     // Seed testimonials
@@ -149,7 +149,13 @@ export class MemStorage implements IStorage {
 
   async createTemplate(insertTemplate: InsertTemplate): Promise<Template> {
     const id = randomUUID();
-    const template: Template = { ...insertTemplate, id };
+    const template: Template = { 
+      ...insertTemplate, 
+      id,
+      description: insertTemplate.description || null,
+      gradient: insertTemplate.gradient || null,
+      isPopular: insertTemplate.isPopular || null
+    };
     this.templates.set(id, template);
     return template;
   }
@@ -160,7 +166,11 @@ export class MemStorage implements IStorage {
 
   async createTestimonial(insertTestimonial: InsertTestimonial): Promise<Testimonial> {
     const id = randomUUID();
-    const testimonial: Testimonial = { ...insertTestimonial, id };
+    const testimonial: Testimonial = { 
+      ...insertTestimonial, 
+      id,
+      rating: insertTestimonial.rating || null
+    };
     this.testimonials.set(id, testimonial);
     return testimonial;
   }
@@ -182,7 +192,9 @@ export class MemStorage implements IStorage {
     const now = new Date();
     const cv: CV = { 
       ...insertCV, 
-      id, 
+      id,
+      userId: insertCV.userId || null,
+      templateId: insertCV.templateId || null,
       createdAt: now,
       updatedAt: now
     };

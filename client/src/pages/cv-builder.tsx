@@ -16,7 +16,33 @@ export default function CVBuilder() {
   const [, params] = useRoute("/cv-builder/:templateId");
   const templateId = params?.templateId;
 
-  const [cvData, setCvData] = useState({
+  interface Experience {
+    company: string;
+    position: string;
+    duration: string;
+    description: string;
+  }
+
+  interface Education {
+    institution: string;
+    degree: string;
+    duration: string;
+    description: string;
+  }
+
+  const [cvData, setCvData] = useState<{
+    title: string;
+    personalInfo: {
+      fullName: string;
+      email: string;
+      phone: string;
+      address: string;
+      summary: string;
+    };
+    experience: Experience[];
+    education: Education[];
+    skills: string[];
+  }>({
     title: "My Professional CV",
     personalInfo: {
       fullName: "",
