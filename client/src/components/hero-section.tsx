@@ -16,7 +16,7 @@ export default function HeroSection() {
           <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
             Build a new CV or improve your existing one with step-by-step expert guidance and AI-powered recommendations.
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-8">
+          <div className="flex justify-center mb-8">
             <Link href="/cv-builder">
               <Button 
                 size="lg" 
@@ -24,16 +24,6 @@ export default function HeroSection() {
                 data-testid="button-create-cv"
               >
                 Create your CV
-              </Button>
-            </Link>
-            <Link href="/cv-builder">
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="min-w-[220px] text-lg font-semibold py-4 px-8 rounded-xl border-2 border-primary text-primary hover:bg-primary/10 transition-all duration-300"
-                data-testid="button-upgrade-cv"
-              >
-                Upgrade a CV
               </Button>
             </Link>
           </div>
