@@ -14,36 +14,37 @@ export default function Home() {
         <TemplatesSection />
         
         {/* Statistics Section */}
-        <section className="py-16 bg-primary text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+        <section className="py-20 bg-gradient-to-r from-primary via-violet-600 to-primary text-white relative overflow-hidden">
+          <div className="absolute inset-0 bg-black/10"></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif">
               86% of users rate their LiveCareer experience positively*
             </h2>
-            <p className="text-lg opacity-90">*Based on a survey of 20,000 users.</p>
+            <p className="text-xl opacity-95 font-medium">*Based on a survey of 20,000 users.</p>
           </div>
         </section>
 
         {/* Featured Template Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-20 bg-muted/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-lg shadow-lg p-8 text-center">
-              <div className="mb-6">
-                <div className="w-32 h-40 gradient-blue border rounded-lg mx-auto relative">
-                  <div className="absolute inset-0 p-2 text-xs">
-                    <div className="bg-primary h-1 w-full mb-1 rounded"></div>
+            <div className="enhanced-card rounded-2xl shadow-xl p-10 text-center">
+              <div className="mb-8">
+                <div className="w-36 h-44 gradient-blue border rounded-xl mx-auto relative shadow-lg">
+                  <div className="absolute inset-0 p-3 text-xs">
+                    <div className="bg-primary h-1.5 w-full mb-2 rounded"></div>
                     <div className="bg-gray-300 h-0.5 w-3/4 mb-1 rounded"></div>
-                    <div className="bg-gray-300 h-0.5 w-1/2 mb-2 rounded"></div>
+                    <div className="bg-gray-300 h-0.5 w-1/2 mb-3 rounded"></div>
                     <div className="bg-gray-200 h-0.5 w-full mb-0.5 rounded"></div>
                     <div className="bg-gray-200 h-0.5 w-5/6 mb-0.5 rounded"></div>
                     <div className="bg-gray-200 h-0.5 w-4/6 rounded"></div>
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">
+              <h3 className="text-2xl font-bold text-foreground mb-4 font-serif">
                 A jobseeker in your area has just selected this CV template
               </h3>
               <button 
-                className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+                className="btn-primary px-8 py-4 rounded-xl font-semibold text-lg"
                 data-testid="button-select-template"
                 onClick={() => window.location.href = '/cv-builder'}
               >
