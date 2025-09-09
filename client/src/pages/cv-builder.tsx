@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useRoute } from "wouter";
+import { useRoute, useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import type { Template } from "@shared/schema";
 
 export default function CVBuilder() {
   const [, params] = useRoute("/cv-builder/:templateId");
+  const [, setLocation] = useLocation();
   const templateId = params?.templateId;
 
   interface Experience {
@@ -109,8 +110,8 @@ export default function CVBuilder() {
           <div className="mb-8">
             <Button 
               variant="ghost" 
-              onClick={() => window.history.back()}
-              className="mb-4"
+              onClick={() => setLocation("/")}
+              className="mb-4 hover:bg-primary/10"
               data-testid="button-back"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />

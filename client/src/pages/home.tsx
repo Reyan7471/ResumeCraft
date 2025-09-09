@@ -92,17 +92,32 @@ export default function Home() {
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h3 className="text-center text-lg font-semibold text-foreground mb-8">Our customers were hired by*:</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-items-center opacity-60">
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-items-center opacity-70">
               {[
-                "Microsoft", "Google", "Amazon", "Apple", "Meta", "Netflix",
-                "Tesla", "IBM", "Intel", "Adobe", "Uber", "Spotify"
+                { name: "Microsoft", icon: "🚀" },
+                { name: "Google", icon: "🌟" },
+                { name: "Amazon", icon: "📦" },
+                { name: "Apple", icon: "🍎" },
+                { name: "Meta", icon: "📱" },
+                { name: "Netflix", icon: "🎬" },
+                { name: "Tesla", icon: "⚡" },
+                { name: "IBM", icon: "💼" },
+                { name: "Intel", icon: "🔬" },
+                { name: "Adobe", icon: "🎨" },
+                { name: "Uber", icon: "🚗" },
+                { name: "Spotify", icon: "🎵" }
               ].map((company) => (
                 <div 
-                  key={company}
-                  className="bg-gray-200 rounded px-4 py-2 text-sm font-medium text-gray-600"
-                  data-testid={`company-logo-${company.toLowerCase()}`}
+                  key={company.name}
+                  className="flex flex-col items-center p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 group"
+                  data-testid={`company-logo-${company.name.toLowerCase()}`}
                 >
-                  {company}
+                  <div className="text-3xl mb-2 group-hover:scale-110 transition-transform">
+                    {company.icon}
+                  </div>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {company.name}
+                  </span>
                 </div>
               ))}
             </div>
