@@ -66,7 +66,7 @@ export default function CVBuilder() {
     setCvData(prev => ({
       ...prev,
       [section]: {
-        ...prev[section as keyof typeof prev],
+        ...(prev[section as keyof typeof prev] as object),
         [field]: value
       }
     }));
