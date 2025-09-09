@@ -307,29 +307,29 @@ export default function CVBuilder() {
                   <CardTitle>Live Preview</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="bg-white border-2 border-gray-200 rounded-lg p-6 min-h-[600px] shadow-sm">
+                  <div className="bg-white border-2 border-gray-200 rounded-lg p-4 min-h-[600px] max-h-[800px] shadow-sm overflow-hidden">
                     {selectedTemplate && (
-                      <div className={`h-full ${selectedTemplate.gradient || 'gradient-blue'}`}>
+                      <div className={`h-full w-full overflow-hidden ${selectedTemplate.gradient || 'gradient-blue'} p-2`}>
                         {/* Template Header */}
                         <div className={`h-2 w-full mb-4 rounded ${selectedTemplate.color}`}></div>
                         
                         {/* Name Section */}
-                        <div className="mb-6">
-                          <h2 className="text-xl font-bold text-gray-800">
+                        <div className="mb-4">
+                          <h2 className="text-lg font-bold text-gray-800 break-words">
                             {cvData.personalInfo.fullName || "Your Name"}
                           </h2>
-                          <div className="text-sm text-gray-600 mt-2 space-y-1">
-                            {cvData.personalInfo.email && <div>{cvData.personalInfo.email}</div>}
-                            {cvData.personalInfo.phone && <div>{cvData.personalInfo.phone}</div>}
-                            {cvData.personalInfo.address && <div>{cvData.personalInfo.address}</div>}
+                          <div className="text-xs text-gray-600 mt-2 space-y-1">
+                            {cvData.personalInfo.email && <div className="break-all">{cvData.personalInfo.email}</div>}
+                            {cvData.personalInfo.phone && <div className="break-words">{cvData.personalInfo.phone}</div>}
+                            {cvData.personalInfo.address && <div className="break-words">{cvData.personalInfo.address}</div>}
                           </div>
                         </div>
 
                         {/* Summary Section */}
                         {cvData.personalInfo.summary && (
-                          <div className="mb-6">
-                            <h3 className="font-semibold text-gray-800 mb-2">Professional Summary</h3>
-                            <p className="text-sm text-gray-600 leading-relaxed">
+                          <div className="mb-4">
+                            <h3 className="font-semibold text-gray-800 mb-2 text-sm">Professional Summary</h3>
+                            <p className="text-xs text-gray-600 leading-relaxed break-words hyphens-auto overflow-hidden">
                               {cvData.personalInfo.summary}
                             </p>
                           </div>
@@ -337,14 +337,14 @@ export default function CVBuilder() {
 
                         {/* Experience Section */}
                         {cvData.experience.length > 0 && (
-                          <div className="mb-6">
-                            <h3 className="font-semibold text-gray-800 mb-2">Work Experience</h3>
-                            <div className="space-y-3">
+                          <div className="mb-4">
+                            <h3 className="font-semibold text-gray-800 mb-2 text-sm">Work Experience</h3>
+                            <div className="space-y-2">
                               {cvData.experience.map((_, index) => (
-                                <div key={index} className="text-sm">
-                                  <div className="font-medium text-gray-800">Job Title • Company</div>
-                                  <div className="text-gray-600">Duration</div>
-                                  <div className="text-gray-600 mt-1">Job description...</div>
+                                <div key={index} className="text-xs">
+                                  <div className="font-medium text-gray-800 break-words">Job Title • Company</div>
+                                  <div className="text-gray-600 break-words">Duration</div>
+                                  <div className="text-gray-600 mt-1 break-words">Job description...</div>
                                 </div>
                               ))}
                             </div>
@@ -353,13 +353,13 @@ export default function CVBuilder() {
 
                         {/* Education Section */}
                         {cvData.education.length > 0 && (
-                          <div className="mb-6">
-                            <h3 className="font-semibold text-gray-800 mb-2">Education</h3>
-                            <div className="space-y-3">
+                          <div className="mb-4">
+                            <h3 className="font-semibold text-gray-800 mb-2 text-sm">Education</h3>
+                            <div className="space-y-2">
                               {cvData.education.map((_, index) => (
-                                <div key={index} className="text-sm">
-                                  <div className="font-medium text-gray-800">Degree • Institution</div>
-                                  <div className="text-gray-600">Duration</div>
+                                <div key={index} className="text-xs">
+                                  <div className="font-medium text-gray-800 break-words">Degree • Institution</div>
+                                  <div className="text-gray-600 break-words">Duration</div>
                                 </div>
                               ))}
                             </div>
@@ -368,8 +368,8 @@ export default function CVBuilder() {
 
                         {/* Empty state */}
                         {!cvData.personalInfo.fullName && cvData.experience.length === 0 && cvData.education.length === 0 && (
-                          <div className="text-center text-gray-400 mt-20">
-                            <p>Start filling out your information to see the preview</p>
+                          <div className="text-center text-gray-400 mt-16">
+                            <p className="text-xs break-words">Start filling out your information to see the preview</p>
                           </div>
                         )}
                       </div>
